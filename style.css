@@ -1,1 +1,410 @@
-/* Main website styles */
+
+/* =================================
+   SAHIHI — MAIN STYLESHEET
+================================= */
+
+/* 1. Global settings */
+
+:root {
+  --green: #123d30;
+  --green-light: #1d5744;
+  --gold: #c49a52;
+  --ivory: #faf8f2;
+  --white: #ffffff;
+  --text: #26342e;
+  --muted: #68736c;
+  --border: #e9e6dc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* 2. Header */
+
+.site-header {
+  width: 100%;
+  min-height: 82px;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--green);
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--green);
+}
+
+.header-button {
+  background: var(--green);
+  color: var(--white);
+  padding: 11px 19px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.header-button:hover {
+  background: var(--green-light);
+}
+
+/* 3. Hero section */
+
+.hero {
+  min-height: 570px;
+  padding: 85px 9%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  background: var(--ivory);
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5.5vw, 66px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  color: var(--green);
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-content > p {
+  max-width: 440px;
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  padding: 15px 25px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+.primary-button:hover {
+  background: var(--green-light);
+  transform: translateY(-2px);
+}
+
+.hero-note {
+  margin-top: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 4. Hero visual */
+
+.hero-visual {
+  min-height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e9e7d9;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.visual-card {
+  width: 100%;
+  max-width: 340px;
+  min-height: 300px;
+  padding: 30px;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 45px rgba(18, 61, 48, 0.15);
+}
+
+.visual-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d9c69d;
+}
+
+.visual-decoration {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 125px;
+  line-height: 1;
+  font-weight: bold;
+  color: #d8bc80;
+}
+
+.visual-card p {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+/* 5. Section headings */
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* 6. Trust section */
+
+.trust-section {
+  padding: 90px 9%;
+  background: var(--white);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.trust-card {
+  padding: 30px 25px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.trust-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(18, 61, 48, 0.07);
+}
+
+.trust-card h3 {
+  color: var(--green);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.trust-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 7. Product discovery */
+
+.discover-section {
+  padding: 90px 9%;
+  background: var(--ivory);
+}
+
+.empty-products {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 45px 20px;
+  text-align: center;
+  background: var(--white);
+  border: 1px dashed #d7d1c3;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+/* 8. Footer */
+
+.site-footer {
+  padding: 45px 9%;
+  background: var(--green);
+  color: var(--white);
+  text-align: center;
+}
+
+.site-footer .logo {
+  color: var(--white);
+}
+
+.site-footer p {
+  font-size: 13px;
+  margin-top: 12px;
+  color: #d2ddd6;
+}
+
+.site-footer .copyright {
+  margin-top: 25px;
+  color: #aebeb4;
+  font-size: 12px;
+}
+
+/* 9. Mobile responsiveness */
+
+@media (max-width: 760px) {
+
+  .site-header {
+    padding: 17px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 30px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .main-nav a {
+    font-size: 13px;
+  }
+
+  .header-button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
+
+  .hero-visual {
+    min-height: 310px;
+  }
+
+  .visual-card {
+    min-height: 270px;
+  }
+
+  .trust-section,
+  .discover-section {
+    padding: 70px 7%;
+  }
+
+  .trust-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .trust-card {
+    padding: 25px 22px;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .site-footer {
+    padding: 40px 7%;
+  }
+}
+
+/* 10. Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
