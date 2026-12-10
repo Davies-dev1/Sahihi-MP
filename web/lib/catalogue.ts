@@ -90,7 +90,8 @@ export async function getCatalogue({
         }
         return { url: data.signedUrl, alt_text: photo.alt_text, display_order: photo.display_order };
       }));
-    const { product_images: _ignored, ...product } = item as typeof item & { product_images?: unknown };
+    const product = { ...item } as typeof item & { product_images?: unknown };
+    delete product.product_images;
     return { ...product, images: images.filter((image): image is ProductImage => image !== null) } as Product;
   }));
 
