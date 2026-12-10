@@ -700,3 +700,53 @@ h1 {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
+
+
+.moderation-section {
+  margin-top: 58px;
+}
+.moderation-list {
+  display: grid;
+  gap: 16px;
+}
+.moderation-card {
+  border: 1px solid rgb(23 63 53 / 16%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 58%);
+  padding: clamp(18px, 3vw, 28px);
+}
+.moderation-card h3 {
+  margin: 6px 0 10px;
+  color: var(--forest-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+.moderation-card > p:not(.product-category) {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.moderation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.moderation-actions form {
+  display: flex;
+}
+.moderation-actions button {
+  cursor: pointer;
+  font: inherit;
+}
+.moderation-actions .secondary-link {
+  background: transparent;
+}
+@media (max-width: 520px) {
+  .moderation-actions,
+  .moderation-actions form,
+  .moderation-actions button {
+    width: 100%;
+  }
+}
