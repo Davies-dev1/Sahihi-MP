@@ -11,6 +11,8 @@ revoke all on table private.admin_users from public, anon, authenticated;
 grant all on table private.admin_users to service_role;
 
 alter table public.seller_profiles
+  drop constraint if exists seller_status_valid;
+alter table public.seller_profiles
   drop constraint if exists seller_profiles_status_check;
 alter table public.seller_profiles
   add constraint seller_profiles_status_check
