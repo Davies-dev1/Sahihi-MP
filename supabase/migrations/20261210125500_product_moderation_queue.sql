@@ -84,3 +84,34 @@ end;
 $$;
 revoke all on function public.review_product_listing(uuid,text) from public, anon;
 grant execute on function public.review_product_listing(uuid,text) to authenticated;
+
+
+-- Record seller decisions in the same private moderation audit trail.
+create or replace function public.review_seller_application(p_seller_id uuid, p_decision text)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_admin_id uuid := (select auth.uid());
+  v_new_status text;
+begin
+  if v_admin_id is null or not exists (
+    select 1 from private.admin_users a where a.user_id = v_admin_id
+  ) then
+    raise exception 'Administrator access required.' using errcode = '42501';
+  end if;
+  if p_decision not in ('approve','reject') then
+    raise exception 'Decision must be approve or reject.' using errcode = '22023';
+  end if;
+  v_new_status := case when p_decision = 'approve' then 'active' else 'rejected' end;
+  update public.seller_profiles set status = v_new_status, updated_at = pg_catalog.now()
+  where id = p_seller_id and status = 'pending_review';
+  if not found then
+    raise exception 'Pending seller application not found.' using errcode = 'P0002';
+  end if;
+  insert into private.moderation_events(admin_user_id,target_type,target_id,decision)
+  values (v_admin_id,'seller',p_seller_id,p_decision);
+end;
+$$;
+revoke all on function public.review_seller_application(uuid,text) from public, anon;
+grant execute on function public.review_seller_application(uuid,text) to authenticated;
