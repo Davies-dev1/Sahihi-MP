@@ -18,11 +18,11 @@ const categories = [
 ];
 
 type DiscoverPageProps = {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; category?: string }>;
 };
 
 export default async function DiscoverPage({ searchParams }: DiscoverPageProps) {
-  const { q = "" } = await searchParams;
+  const { q = "", category = "" } = await searchParams;
   const searchTerm = q.trim();
 
   return (
@@ -49,6 +49,12 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
             <button type="submit">Search</button>
           </div>
         </form>
+
+        {category ? (
+          <p className="search-feedback" role="status">
+            Category selected: {category}. Live category listings are not available yet.
+          </p>
+        ) : null}
 
         {searchTerm ? (
           <p className="search-feedback" role="status">
