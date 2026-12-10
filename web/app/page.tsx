@@ -1,10 +1,12 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main className="page-shell">
       <header className="site-header">
-        <a className="wordmark" href="/" aria-label="Sahihi home">
+        <Link className="wordmark" href="/" aria-label="Sahihi home">
           sahihi<span aria-hidden="true">.</span>
-        </a>
+        </Link>
         <span className="header-note">A clearer way to discover</span>
       </header>
 
