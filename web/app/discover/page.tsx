@@ -36,7 +36,7 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
   const { q = "", category = "" } = await searchParams;
   const searchTerm = q.trim().slice(0, 80);
   const categorySlug = category.trim().slice(0, 80);
-  const { categories, products, configured } = await getCatalogue({
+  const { categories, products, configured, hasError } = await getCatalogue({
     searchTerm,
     categorySlug,
   });
@@ -81,6 +81,12 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
           </p>
         ) : null}
 
+        {hasError ? (
+          <p className="notice" role="alert">
+            We could not load the catalogue just now. Please try again in a little while.
+          </p>
+        ) : null}
+
         <div className="section-heading-row">
           <div>
             <p className="eyebrow">START EXPLORING</p>
@@ -89,7 +95,7 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
           <span className="subtle-label">{categories.length} active categories</span>
         </div>
 
-        {categories.length > 0 ? (
+        {hasError ? null : categories.length > 0 ? (
           <div className="category-grid">
             {categories.map((item, index) => (
               <Link
@@ -129,7 +135,7 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
               The catalogue connection is not configured yet. Add the Supabase
               project URL and publishable key to the web app environment to load listings.
             </p>
-          ) : products.length > 0 ? (
+          ) : hasError ? null : products.length > 0 ? (
             <div className="product-grid">
               {products.map((product) => (
                 <article className="product-card" key={product.id}>
