@@ -123,7 +123,10 @@ export async function submitProductListing(formData: FormData) {
       .from("product-images-private")
       .upload(storagePath, file, { contentType: file.type, upsert: false, cacheControl: "3600" });
     if (uploadError) {
-      if (uploadedPaths.length) {\n        await supabase.rpc("unregister_product_images", { p_product_id: productId, p_storage_paths: uploadedPaths });\n        await supabase.storage.from("product-images-private").remove(uploadedPaths);\n      }
+      if (uploadedPaths.length) {
+        await supabase.rpc("unregister_product_images", { p_product_id: productId, p_storage_paths: uploadedPaths });
+        await supabase.storage.from("product-images-private").remove(uploadedPaths);
+      }
       redirect("/seller/products/new?error=image_upload");
     }
     uploadedPaths.push(storagePath);
@@ -135,6 +138,7 @@ export async function submitProductListing(formData: FormData) {
       p_display_order: index,
     });
     if (imageError) {
+      await supabase.rpc("unregister_product_images", { p_product_id: productId, p_storage_paths: uploadedPaths });
       await supabase.storage.from("product-images-private").remove(uploadedPaths);
       redirect("/seller/products/new?error=image_upload");
     }
