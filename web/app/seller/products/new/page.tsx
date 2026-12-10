@@ -9,6 +9,12 @@ import { SiteFooter } from "@/components/site-footer";
 export const metadata: Metadata = { title: "Submit a product listing" };
 
 type PageProps = { searchParams: Promise<{ error?: string }> };
+type SellerApplication = {
+  business_name: string;
+  application_status: string;
+  location_text: string | null;
+  submitted_at: string;
+};
 
 const errorMessages: Record<string, string> = {
   details: "Enter a product title and choose a category.",
@@ -22,11 +28,26 @@ export default async function NewProductPage({ searchParams }: PageProps) {
   const { data: claims } = await supabase.auth.getClaims();
   if (!claims?.claims?.sub) redirect("/login");
 
-  const [{ data: application }, { data: categories, error: categoryError }] = await Promise.all([
-    supabase.rpc("get_my_seller_application").maybeSingle().overrideTypes<{ business_name: string; application_status: string; location_text: string | null; submitted_at: string } | null>(),
+  const [{ data: applications, error: applicationError }, { data: categories, error: categoryError }] = await Promise.all([
+    supabase.rpc("get_my_seller_application").overrideTypes<SellerApplication[], { merge: false }>(),
     supabase.from("categories").select("id,name").eq("is_active", true).order("display_order"),
   ]);
 
+  if (applicationError) {
+    return (
+      <main className="page-shell">
+        <SiteHeader />
+        <section className="content-section narrow-content">
+          <h1 className="page-title">Seller status unavailable</h1>
+          <p className="notice" role="alert">We could not verify your seller approval. Please return to your seller workspace and try again.</p>
+          <p><Link className="text-link" href="/seller">Back to seller workspace</Link></p>
+        </section>
+        <SiteFooter />
+      </main>
+    );
+  }
+
+  const application = applications?.[0];
   if (!application || application.application_status !== "active") redirect("/seller");
 
   const params = await searchParams;
