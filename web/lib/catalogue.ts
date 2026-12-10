@@ -90,9 +90,19 @@ export async function getCatalogue({
         }
         return { url: data.signedUrl, alt_text: photo.alt_text, display_order: photo.display_order };
       }));
-    const product = { ...item } as typeof item & { product_images?: unknown };
-    delete product.product_images;
-    return { ...product, images: images.filter((image): image is ProductImage => image !== null) } as Product;
+    type CatalogueRow = Omit<Product, "images"> & {
+      product_images?: { storage_path: string; alt_text: string; display_order: number }[];
+      seller_profiles: Product["seller_profiles"] | Product["seller_profiles"][];
+      categories: Product["categories"] | Product["categories"][];
+    };
+    const row = item as unknown as CatalogueRow;
+    const { product_images: _photos, seller_profiles, categories, ...base } = row;
+    return {
+      ...base,
+      seller_profiles: Array.isArray(seller_profiles) ? seller_profiles[0] : seller_profiles,
+      categories: Array.isArray(categories) ? categories[0] : categories,
+      images: images.filter((image): image is ProductImage => image !== null),
+    };
   }));
 
   return {
