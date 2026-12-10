@@ -19,7 +19,7 @@ export type Product = {
   price_type: string;
   availability_status: string;
   location_text: string | null;
-  seller_profiles: { business_name: string; slug: string; location_text: string | null };
+  seller_profiles: { business_name: string; slug: string; location_text: string | null; public_contact_url: string | null };
   categories: { name: string; slug: string };
 };
 
@@ -52,7 +52,7 @@ export async function getCatalogue({
       let query = supabase
         .from("products")
         .select(
-          "id, title, slug, description, brand, condition, price_amount, currency, price_type, availability_status, location_text, seller_profiles!inner(business_name, slug, location_text), categories!inner(name, slug)",
+          "id, title, slug, description, brand, condition, price_amount, currency, price_type, availability_status, location_text, seller_profiles!inner(business_name, slug, location_text, public_contact_url), categories!inner(name, slug)",
         )
         .eq("listing_status", "published")
         .order("published_at", { ascending: false })
