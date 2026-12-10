@@ -21,7 +21,7 @@ export default function SellPage() {
           <section><h2>2. Apply as a seller</h2><p>Share basic business details. Every application begins as pending review.</p></section>
           <section><h2>3. Prepare product listings</h2><p>After approval, you will be able to prepare product listings for review before they become public.</p></section>
         </div>
-        <p className="notice">Seller applications are available to signed-in users. Product submissions are still being built.</p>
+        <p className="notice">Seller applications are available to signed-in users. Approved sellers can submit product listings for review before publication.</p>
         <div className="hero-actions">
           <Link className="primary-link" href="/register">Create an account</Link>
           <Link className="secondary-link" href="/login">Sign in</Link>
