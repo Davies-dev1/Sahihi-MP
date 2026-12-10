@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCatalogue } from "@/lib/catalogue";
@@ -140,11 +141,13 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
               {products.map((product) => (
                 <article className="product-card" key={product.id}>
                   {product.images[0] ? (
-                    <img
+                    <Image
                       className="product-image"
                       src={product.images[0].url}
                       alt={product.images[0].alt_text}
-                      loading="lazy"
+                      width={800}
+                      height={600}
+                      sizes="(max-width: 700px) 100vw, 33vw"
                     />
                   ) : null}
                   <p className="product-category">{product.categories.name}</p>
