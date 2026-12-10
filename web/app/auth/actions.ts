@@ -101,6 +101,41 @@ export async function submitProductListing(formData: FormData) {
   redirect("/seller?product_submitted=1");
 }
 
+
+export async function reviewSellerApplication(formData: FormData) {
+  const sellerId = field(formData, "seller_id");
+  const decision = field(formData, "decision");
+  if (!/^[0-9a-f-]{36}$/i.test(sellerId) || !["approve", "reject"].includes(decision)) {
+    redirect("/admin?error=invalid");
+  }
+  const supabase = await createAuthServerClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims?.sub) redirect("/login");
+  const { error } = await supabase.rpc("review_seller_application", {
+    p_seller_id: sellerId,
+    p_decision: decision,
+  });
+  if (error) redirect(error.code === "42501" ? "/admin?error=forbidden" : "/admin?error=review");
+  redirect("/admin?updated=seller");
+}
+
+export async function reviewProductListing(formData: FormData) {
+  const productId = field(formData, "product_id");
+  const decision = field(formData, "decision");
+  if (!/^[0-9a-f-]{36}$/i.test(productId) || !["approve", "reject"].includes(decision)) {
+    redirect("/admin?error=invalid");
+  }
+  const supabase = await createAuthServerClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims?.sub) redirect("/login");
+  const { error } = await supabase.rpc("review_product_listing", {
+    p_product_id: productId,
+    p_decision: decision,
+  });
+  if (error) redirect(error.code === "42501" ? "/admin?error=forbidden" : "/admin?error=review");
+  redirect("/admin?updated=product");
+}
+
 export async function signOut() {
   const supabase = await createAuthServerClient();
   await supabase.auth.signOut();
