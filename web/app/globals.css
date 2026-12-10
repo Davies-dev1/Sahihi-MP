@@ -1,0 +1,156 @@
+:root {
+  color-scheme: light;
+  --forest: #173f35;
+  --forest-deep: #102f28;
+  --ivory: #f7f5ee;
+  --ink: #1c2925;
+  --muted: #64716b;
+  --gold: #bd9855;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--ivory);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.page-shell {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: 0 clamp(22px, 7vw, 104px);
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.site-header {
+  min-height: 88px;
+  border-bottom: 1px solid rgb(23 63 53 / 12%);
+}
+
+.wordmark {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--gold);
+}
+
+.header-note,
+.site-footer {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero {
+  width: min(100%, 760px);
+  margin: auto 0;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+h1 {
+  margin: 22px 0;
+  color: var(--forest-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 9vw, 88px);
+  font-weight: 500;
+  letter-spacing: -3px;
+  line-height: 1.02;
+}
+
+.hero-copy {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.8;
+}
+
+.status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.site-footer {
+  min-height: 72px;
+  border-top: 1px solid rgb(23 63 53 / 12%);
+}
+
+@media (max-width: 520px) {
+  .header-note {
+    max-width: 120px;
+    text-align: right;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 18px 0;
+  }
+
+  h1 {
+    letter-spacing: -1.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
