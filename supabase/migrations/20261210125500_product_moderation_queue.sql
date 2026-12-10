@@ -10,6 +10,8 @@ create table if not exists private.moderation_events (
 alter table private.moderation_events enable row level security;
 revoke all on table private.moderation_events from public, anon, authenticated;
 grant all on table private.moderation_events to service_role;
+create index if not exists moderation_events_admin_created_idx
+  on private.moderation_events (admin_user_id, created_at desc);
 
 create or replace function public.get_pending_product_listings()
 returns table (
