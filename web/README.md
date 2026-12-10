@@ -4,10 +4,9 @@ The Next.js application for Sahihi, maintained in the `web/` directory. The orig
 
 ## Stack
 
-- Next.js App Router
-- React
-- TypeScript
-- Supabase PostgreSQL (public catalogue reads are connected; Auth and Storage workflows are not yet implemented)
+- Next.js App Router, React and TypeScript
+- Supabase Auth, PostgreSQL and private Storage
+- Server-side Supabase access using the publishable key and Row Level Security
 
 ## Requirements
 
@@ -36,17 +35,30 @@ npm run build
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key.
+Set these values in `.env.local` for local development, or in the hosting provider's environment-variable settings for deployment:
 
-Never commit `.env.local`, a Supabase service-role key, or any other secret. The publishable key is intended for public application use; database access must still be protected by Row Level Security policies.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+Never commit `.env.local`, a Supabase service-role key, or any other secret. The publishable key is intended for public application use; database access must remain protected by Row Level Security and server-side authorization.
 
 ## Current implementation
 
-- Public homepage, About, safety guidance and product discovery pages.
-- Discovery reads active categories and published products from Supabase.
-- Product search currently matches product titles only.
-- The public catalogue is currently empty until approved seller listings exist.
-- Authentication, seller onboarding, product submission, image upload, moderation, reporting and product detail pages are not implemented.
-- The Next.js application is not deployed. GitHub Pages serves the separate static prototype.
+- Public homepage, About, safety guidance and product discovery.
+- Catalogue reads active categories and published products from Supabase.
+- Search and category filtering.
+- Authentication, seller applications and seller application status.
+- Product submission with up to six JPEG, PNG or WebP images.
+- Private product-image storage and signed URLs for published product images.
+- Admin review queues for seller applications and product listings.
 
-This is an in-progress foundation, not a production-ready marketplace. Do not use it to process payments or imply buyer protection, seller verification or stock guarantees.
+The Next.js app is configured for Netlify deployment through the repository-root `netlify.toml`. The separate root-level GitHub Pages prototype remains unchanged.
+
+## Not yet production-ready
+
+- End-to-end seller, image upload, moderation and public display flows still need real-account testing.
+- The first administrator must be provisioned securely after the admin account is created.
+- Reporting workflows, operational moderation processes, payment, order fulfilment, returns and customer support are not complete.
+- Do not imply buyer protection, guaranteed seller authenticity, stock availability or delivery guarantees.
+
+This is an active development build, not a production-ready marketplace.
