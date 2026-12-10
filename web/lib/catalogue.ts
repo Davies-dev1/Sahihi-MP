@@ -96,11 +96,20 @@ export async function getCatalogue({
       categories: Product["categories"] | Product["categories"][];
     };
     const row = item as unknown as CatalogueRow;
-    const { product_images: _photos, seller_profiles, categories, ...base } = row;
     return {
-      ...base,
-      seller_profiles: Array.isArray(seller_profiles) ? seller_profiles[0] : seller_profiles,
-      categories: Array.isArray(categories) ? categories[0] : categories,
+      id: row.id,
+      title: row.title,
+      slug: row.slug,
+      description: row.description,
+      brand: row.brand,
+      condition: row.condition,
+      price_amount: row.price_amount,
+      currency: row.currency,
+      price_type: row.price_type,
+      availability_status: row.availability_status,
+      location_text: row.location_text,
+      seller_profiles: Array.isArray(row.seller_profiles) ? row.seller_profiles[0] : row.seller_profiles,
+      categories: Array.isArray(row.categories) ? row.categories[0] : row.categories,
       images: images.filter((image): image is ProductImage => image !== null),
     };
   }));
