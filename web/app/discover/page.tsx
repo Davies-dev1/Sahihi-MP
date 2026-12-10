@@ -154,6 +154,15 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
                       <div><dt>Location</dt><dd>{product.location_text || product.seller_profiles.location_text}</dd></div>
                     ) : null}
                   </dl>
+                  {product.seller_profiles.public_contact_url ? (
+                    <p className="product-contact">
+                      <a href={product.seller_profiles.public_contact_url} target="_blank" rel="noopener noreferrer">
+                        Contact seller <span aria-hidden="true">↗</span>
+                      </a>
+                    </p>
+                  ) : (
+                    <p className="product-contact-unavailable">Seller contact link not provided.</p>
+                  )}
                   <p className="product-disclaimer">
                     Details are provided by the seller. Confirm current price and availability directly.
                   </p>
