@@ -62,6 +62,45 @@ export async function applyAsSeller(formData: FormData) {
   redirect("/seller?submitted=1");
 }
 
+export async function submitProductListing(formData: FormData) {
+  const categoryId = field(formData, "category_id");
+  const title = field(formData, "title");
+  const description = field(formData, "description");
+  const brand = field(formData, "brand");
+  const condition = field(formData, "condition") || "new";
+  const priceRaw = field(formData, "price_amount");
+  const priceType = field(formData, "price_type") || "fixed";
+  const availability = field(formData, "availability_status") || "not_confirmed";
+  const location = field(formData, "location_text");
+  const priceAmount = priceRaw ? Number(priceRaw) : null;
+
+  if (!categoryId || title.length < 3 || title.length > 120) redirect("/seller/products/new?error=details");
+  if (description.length > 2000 || brand.length > 80 || location.length > 120) redirect("/seller/products/new?error=length");
+  if (priceRaw && (!Number.isFinite(priceAmount) || priceAmount! < 0)) redirect("/seller/products/new?error=price");
+
+  const supabase = await createAuthServerClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  if (!claims?.claims?.sub) redirect("/login");
+
+  const { error } = await supabase.rpc("submit_product_listing", {
+    p_category_id: categoryId,
+    p_title: title,
+    p_description: description || null,
+    p_brand: brand || null,
+    p_condition: condition,
+    p_price_amount: priceAmount,
+    p_currency: "KES",
+    p_price_type: priceType,
+    p_availability_status: availability,
+    p_location_text: location || null,
+  });
+  if (error) {
+    if (error.code === "42501") redirect("/seller?error=not_approved");
+    redirect("/seller/products/new?error=submission");
+  }
+  redirect("/seller?product_submitted=1");
+}
+
 export async function signOut() {
   const supabase = await createAuthServerClient();
   await supabase.auth.signOut();
