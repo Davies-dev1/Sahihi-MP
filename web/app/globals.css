@@ -676,3 +676,27 @@ h1 {
     width: 100%;
   }
 }
+
+
+.auth-form textarea,
+.auth-form select {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid rgb(23 63 53 / 28%);
+  border-radius: 6px;
+  background: white;
+  padding: 12px 14px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.auth-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.auth-form textarea:focus-visible,
+.auth-form select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
