@@ -21,6 +21,10 @@ const errorMessages: Record<string, string> = {
   length: "One or more fields are longer than allowed.",
   price: "Enter a valid price of zero or more, or leave it blank.",
   submission: "We could not submit this listing. Check your details and try again.",
+  image_count: "Choose no more than six product photos.",
+  image_description: "The photo description must be 200 characters or fewer.",
+  image_type: "Use JPEG, PNG or WebP photos, each no larger than 5 MB.",
+  image_upload: "The listing was created, but we could not save every photo. Please try submitting the listing again without photos or contact support.",
 };
 
 export default async function NewProductPage({ searchParams }: PageProps) {
@@ -49,7 +53,6 @@ export default async function NewProductPage({ searchParams }: PageProps) {
 
   const application = applications;
   if (!application || application.application_status !== "active") redirect("/seller");
-
   const params = await searchParams;
 
   return (
@@ -62,7 +65,7 @@ export default async function NewProductPage({ searchParams }: PageProps) {
         {params.error && <p className="notice" role="alert">{errorMessages[params.error] || "Something went wrong. Please try again."}</p>}
         {categoryError && <p className="notice" role="alert">Product categories could not be loaded. Please try again later.</p>}
         {!categoryError && (
-          <form action={submitProductListing} className="auth-form">
+          <form action={submitProductListing} className="auth-form" encType="multipart/form-data">
             <label htmlFor="title">Product name</label>
             <input id="title" name="title" required minLength={3} maxLength={120} />
             <label htmlFor="category_id">Category</label>
@@ -98,6 +101,11 @@ export default async function NewProductPage({ searchParams }: PageProps) {
             </select>
             <label htmlFor="location_text">Product location (optional)</label>
             <input id="location_text" name="location_text" maxLength={120} placeholder="For example, Westlands, Nairobi" />
+            <label htmlFor="product_images">Product photos (optional, up to six)</label>
+            <input id="product_images" name="product_images" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+            <p className="field-help">JPEG, PNG or WebP. Maximum 5 MB per photo. Clear photos help shoppers understand the product.</p>
+            <label htmlFor="image_alt_text">Photo description (optional)</label>
+            <input id="image_alt_text" name="image_alt_text" maxLength={200} placeholder="Describe what the photos show" />
             <button className="primary-link auth-submit" type="submit">Submit for review</button>
           </form>
         )}
