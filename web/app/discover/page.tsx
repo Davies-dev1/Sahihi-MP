@@ -139,6 +139,14 @@ export default async function DiscoverPage({ searchParams }: DiscoverPageProps) 
             <div className="product-grid">
               {products.map((product) => (
                 <article className="product-card" key={product.id}>
+                  {product.images[0] ? (
+                    <img
+                      className="product-image"
+                      src={product.images[0].url}
+                      alt={product.images[0].alt_text}
+                      loading="lazy"
+                    />
+                  ) : null}
                   <p className="product-category">{product.categories.name}</p>
                   <h3>{product.title}</h3>
                   {product.brand ? <p className="product-brand">{product.brand}</p> : null}
