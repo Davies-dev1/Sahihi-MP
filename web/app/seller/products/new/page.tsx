@@ -23,7 +23,7 @@ export default async function NewProductPage({ searchParams }: PageProps) {
   if (!claims?.claims?.sub) redirect("/login");
 
   const [{ data: application }, { data: categories, error: categoryError }] = await Promise.all([
-    supabase.rpc("get_my_seller_application").maybeSingle(),
+    supabase.rpc("get_my_seller_application").maybeSingle().overrideTypes<{ business_name: string; application_status: string; location_text: string | null; submitted_at: string } | null>(),
     supabase.from("categories").select("id,name").eq("is_active", true).order("display_order"),
   ]);
 
