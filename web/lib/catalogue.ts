@@ -7,6 +7,12 @@ export type Category = {
   description: string | null;
 };
 
+export type ProductImage = {
+  url: string;
+  alt_text: string;
+  display_order: number;
+};
+
 export type Product = {
   id: string;
   title: string;
@@ -19,6 +25,7 @@ export type Product = {
   price_type: string;
   availability_status: string;
   location_text: string | null;
+  images: ProductImage[];
   seller_profiles: { business_name: string; slug: string; location_text: string | null; public_contact_url: string | null };
   categories: { name: string; slug: string };
 };
@@ -52,35 +59,44 @@ export async function getCatalogue({
       let query = supabase
         .from("products")
         .select(
-          "id, title, slug, description, brand, condition, price_amount, currency, price_type, availability_status, location_text, seller_profiles!inner(business_name, slug, location_text, public_contact_url), categories!inner(name, slug)",
+          "id, title, slug, description, brand, condition, price_amount, currency, price_type, availability_status, location_text, seller_profiles!inner(business_name, slug, location_text, public_contact_url), categories!inner(name, slug), product_images(storage_path, alt_text, display_order)",
         )
         .eq("listing_status", "published")
         .order("published_at", { ascending: false })
         .limit(24);
 
-      if (searchTerm) {
-        query = query.ilike("title", `%${searchTerm}%`);
-      }
-
-      if (categorySlug) {
-        query = query.eq("categories.slug", categorySlug);
-      }
-
+      if (searchTerm) query = query.ilike("title", `%${searchTerm}%`);
+      if (categorySlug) query = query.eq("categories.slug", categorySlug);
       return query;
     })(),
   ]);
 
-  if (categoriesResult.error) {
-    console.error("Sahihi category query failed:", categoriesResult.error.message);
-  }
+  if (categoriesResult.error) console.error("Sahihi category query failed:", categoriesResult.error.message);
+  if (productsResult.error) console.error("Sahihi product query failed:", productsResult.error.message);
 
-  if (productsResult.error) {
-    console.error("Sahihi product query failed:", productsResult.error.message);
-  }
+  const products = await Promise.all((productsResult.data ?? []).map(async (item) => {
+    const rawImages = (item as typeof item & {
+      product_images?: { storage_path: string; alt_text: string; display_order: number }[];
+    }).product_images ?? [];
+    const images = await Promise.all(rawImages
+      .sort((a, b) => a.display_order - b.display_order)
+      .map(async (photo) => {
+        const { data, error } = await supabase.storage
+          .from("product-images-private")
+          .createSignedUrl(photo.storage_path, 1800);
+        if (error || !data?.signedUrl) {
+          console.error("Sahihi product image signing failed:", error?.message);
+          return null;
+        }
+        return { url: data.signedUrl, alt_text: photo.alt_text, display_order: photo.display_order };
+      }));
+    const { product_images: _ignored, ...product } = item as typeof item & { product_images?: unknown };
+    return { ...product, images: images.filter((image): image is ProductImage => image !== null) } as Product;
+  }));
 
   return {
     categories: (categoriesResult.data ?? []) as unknown as Category[],
-    products: (productsResult.data ?? []) as unknown as Product[],
+    products,
     configured: true,
     hasError: Boolean(categoriesResult.error || productsResult.error),
   };
