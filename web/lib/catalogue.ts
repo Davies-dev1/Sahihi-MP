@@ -33,7 +33,12 @@ export async function getCatalogue({
   const supabase = getSupabaseServerClient();
 
   if (!supabase) {
-    return { categories: [] as Category[], products: [] as Product[], configured: false };
+    return {
+      categories: [] as Category[],
+      products: [] as Product[],
+      configured: false,
+      hasError: false,
+    };
   }
 
   const [categoriesResult, productsResult] = await Promise.all([
@@ -77,5 +82,6 @@ export async function getCatalogue({
     categories: (categoriesResult.data ?? []) as unknown as Category[],
     products: (productsResult.data ?? []) as unknown as Product[],
     configured: true,
+    hasError: Boolean(categoriesResult.error || productsResult.error),
   };
 }
