@@ -130,3 +130,36 @@ $$;
 
 revoke all on function public.register_product_image(uuid, text, text, integer) from public, anon;
 grant execute on function public.register_product_image(uuid, text, text, integer) to authenticated;
+
+
+create or replace function public.unregister_product_images(
+  p_product_id uuid,
+  p_storage_paths text[]
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null or not exists (
+    select 1
+    from public.products p
+    join public.seller_profiles s on s.id = p.seller_id
+    join private.seller_memberships m on m.seller_id = s.id
+    where p.id = p_product_id
+      and p.listing_status = 'pending_review'
+      and s.status = 'active'
+      and m.user_id = auth.uid()
+      and m.status = 'active'
+      and m.role in ('owner', 'manager', 'editor')
+  ) then
+    raise exception 'You cannot remove images from this product' using errcode = '42501';
+  end if;
+  delete from public.product_images
+  where product_id = p_product_id and storage_path = any(p_storage_paths);
+end;
+$$;
+
+revoke all on function public.unregister_product_images(uuid, text[]) from public, anon;
+grant execute on function public.unregister_product_images(uuid, text[]) to authenticated;
