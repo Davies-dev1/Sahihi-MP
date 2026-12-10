@@ -74,19 +74,23 @@ Review queues → assess reports and listings → take documented moderation act
 
 ## 7. Technical direction
 
-### Current baseline
-The repository currently contains a static HTML/CSS/JavaScript prototype. Search, category filtering and a sample product-details dialog are implemented using eight demonstration products. No real seller, product or account data is connected.
+### Current implementation status (10 December 2026)
+- The original root-level static HTML/CSS/JavaScript prototype is preserved.
+- A separate Next.js App Router + React + TypeScript application exists in `web/`.
+- The Next.js application has homepage, discovery, About and safety pages.
+- Discovery reads active categories and published products from the Supabase public schema. Search currently matches product titles only.
+- Supabase catalogue tables, initial categories and public-read RLS policies are applied.
+- GitHub Actions currently runs dependency installation, ESLint, TypeScript checking and a production build successfully.
+- The Next.js application is not deployed. GitHub Pages continues to serve the separate static prototype.
 
-### Proposed evaluation
-- Preserve the current prototype and its useful visual/interaction work.
-- Evaluate React with TypeScript for the full multi-page application before significant feature expansion.
-- Evaluate a suitable routing/build framework (for example, Next.js or a lighter React/Vite setup) against hosting, accessibility, SEO, complexity and the mobile development workflow.
-- Continue using Supabase PostgreSQL, Auth and Storage where appropriate.
-- Use GitHub for version control, reviewable commits and deployment workflow.
+### Technical direction
+- Continue with Next.js App Router and TypeScript for the multi-page application, subject to a commercially suitable hosting decision.
+- Continue using the existing Supabase project for PostgreSQL, Auth and Storage where appropriate.
+- Use GitHub for version control, reviewable commits and CI.
 - Keep secrets out of client-side code. Use server-side or trusted backend operations for privileged actions.
 - Enforce authorization in the database/backend, not only by hiding interface controls.
 
-No framework migration or database schema is approved by this document alone. Make the decision after comparing implementation and deployment constraints.
+The current architecture is an implementation direction, not proof of production readiness. Reassess hosting terms and operational costs before deployment.
 
 ## 8. Data domains to design
 
@@ -147,10 +151,11 @@ Validate these through research and a small pilot, not assumptions.
 
 - About is an anchor section, not a separate page.
 - The catalogue and product details are demonstration-only.
-- No real products, seller profiles, accounts or enquiry flow exist.
-- No database tables currently exist in the public schema.
-- No authentication, seller dashboard, admin console or moderation workflow exists.
-- The current dialog fallback needs a defensive close-path review.
-- README documentation is currently only a placeholder.
+- No real seller or product listings exist yet; the catalogue currently has six seeded categories and zero listings.
+- Authentication, seller dashboard, seller submissions, product detail pages, image upload, enquiry flow, admin console and moderation workflow are not implemented.
+- Product search currently matches titles only; there is no description/brand search or advanced filtering.
+- No browser-based end-to-end, accessibility automation, load or penetration tests have been run.
+- No production deployment or hosting provider has been selected.
+- Seller verification, listing freshness, reporting operations and appeals need explicit policies and implementation before launch.
 
 **Decision rule:** Build the smallest complete, trustworthy end-to-end experience first. Do not add features merely because they are common in other marketplaces.
