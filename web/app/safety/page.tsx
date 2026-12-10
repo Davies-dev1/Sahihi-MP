@@ -38,7 +38,7 @@ export default function SafetyPage() {
           </section>
         </div>
         <p className="notice">
-          These are general precautions, not a guarantee of safety. The platform's
+          These are general precautions, not a guarantee of safety. The platform&apos;s
           reporting, moderation and seller-review processes are still being developed.
         </p>
       </section>
