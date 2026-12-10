@@ -123,7 +123,7 @@ export async function submitProductListing(formData: FormData) {
       .from("product-images-private")
       .upload(storagePath, file, { contentType: file.type, upsert: false, cacheControl: "3600" });
     if (uploadError) {
-      if (uploadedPaths.length) await supabase.storage.from("product-images-private").remove(uploadedPaths);
+      if (uploadedPaths.length) {\n        await supabase.rpc("unregister_product_images", { p_product_id: productId, p_storage_paths: uploadedPaths });\n        await supabase.storage.from("product-images-private").remove(uploadedPaths);\n      }
       redirect("/seller/products/new?error=image_upload");
     }
     uploadedPaths.push(storagePath);
