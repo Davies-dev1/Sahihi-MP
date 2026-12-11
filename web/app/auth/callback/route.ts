@@ -5,13 +5,14 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const requestedNext = searchParams.get("next") || "/seller";
-  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//")
-    ? requestedNext
-    : "/seller";
+  const requestedDestination = new URL(requestedNext, origin);
+  const safeDestination = requestedDestination.origin === origin
+    ? requestedDestination
+    : new URL("/seller", origin);
 
   if (!code) return NextResponse.redirect(new URL("/login?error=callback", origin));
 
-  const response = NextResponse.redirect(new URL(next, origin));
+  const response = NextResponse.redirect(safeDestination);
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
