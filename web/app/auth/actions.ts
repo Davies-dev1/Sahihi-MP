@@ -8,6 +8,11 @@ function field(formData: FormData, name: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function rawField(formData: FormData, name: string) {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
+}
+
 function validImageSignature(bytes: Uint8Array, mime: string) {
   if (mime === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   if (mime === "image/png") return bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
@@ -17,7 +22,7 @@ function validImageSignature(bytes: Uint8Array, mime: string) {
 
 export async function signIn(formData: FormData) {
   const email = field(formData, "email").toLowerCase();
-  const password = field(formData, "password");
+  const password = rawField(formData, "password");
   if (!email || !password) redirect("/login?error=missing");
   const supabase = await createAuthServerClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -27,7 +32,7 @@ export async function signIn(formData: FormData) {
 
 export async function signUp(formData: FormData) {
   const email = field(formData, "email").toLowerCase();
-  const password = field(formData, "password");
+  const password = rawField(formData, "password");
   if (!email || password.length < 10) redirect("/register?error=invalid");
   const supabase = await createAuthServerClient();
   const { error, data } = await supabase.auth.signUp({
