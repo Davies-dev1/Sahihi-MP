@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { createAuthServerClient } from "@/lib/supabase/server-auth";
 
 function field(formData: FormData, name: string) {
@@ -34,12 +35,20 @@ export async function signUp(formData: FormData) {
   const email = field(formData, "email").toLowerCase();
   const password = rawField(formData, "password");
   if (!email || password.length < 10) redirect("/register?error=invalid");
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("x-forwarded-host") || requestHeaders.get("host");
+  const protocol = requestHeaders.get("x-forwarded-proto") || (host?.startsWith("localhost") ? "http" : "https");
+  const requestOrigin = host ? `${protocol}://${host}` : null;
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  const siteOrigin = configuredOrigin || requestOrigin;
+  if (!siteOrigin) redirect("/register?error=configuration");
+
   const supabase = await createAuthServerClient();
   const { error, data } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/auth/callback?next=/seller`,
+      emailRedirectTo: `${siteOrigin}/auth/callback?next=/seller`,
     },
   });
   if (error) redirect("/register?error=signup");
